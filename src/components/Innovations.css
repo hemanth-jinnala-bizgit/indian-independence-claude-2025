@@ -1,0 +1,418 @@
+.innovations-section {
+  width: 100%;
+  padding: 80px 20px 50px 20px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.freedom-fighters-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bhagat-singh {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 150px;
+  height: 200px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50%" y="50%" font-size="60" text-anchor="middle" dominant-baseline="middle">🎩</text></svg>') no-repeat center;
+  opacity: 0.1;
+  animation: fadeFloat 8s ease-in-out infinite;
+}
+
+.bhagat-singh::after {
+  content: "Bhagat Singh";
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.subhash-bose {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  width: 150px;
+  height: 200px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50%" y="50%" font-size="60" text-anchor="middle" dominant-baseline="middle">⚔️</text></svg>') no-repeat center;
+  opacity: 0.1;
+  animation: fadeFloat 8s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+.subhash-bose::after {
+  content: "Subhash Chandra Bose";
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes fadeFloat {
+  0%, 100% { 
+    transform: translateY(0px);
+    opacity: 0.1;
+  }
+  50% { 
+    transform: translateY(-20px);
+    opacity: 0.2;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+  margin-top: 20px;
+}
+
+.main-title {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 900;
+  background: linear-gradient(90deg, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+  margin: 0 auto 40px auto;
+  padding: 20px 10px;
+  position: relative;
+  z-index: 1000;
+  line-height: 1.2;
+}
+
+@keyframes titleGlow {
+  0%, 100% { 
+    text-shadow: 
+      3px 3px 6px rgba(0, 0, 0, 0.9),
+      -2px -2px 0 #000,
+      2px -2px 0 #000,
+      -2px 2px 0 #000,
+      2px 2px 0 #000,
+      0 0 30px rgba(255, 153, 51, 0.8),
+      0 0 60px rgba(19, 136, 8, 0.5);
+  }
+  50% { 
+    text-shadow: 
+      3px 3px 6px rgba(0, 0, 0, 0.9),
+      -2px -2px 0 #000,
+      2px -2px 0 #000,
+      -2px 2px 0 #000,
+      2px 2px 0 #000,
+      0 0 40px rgba(255, 153, 51, 1),
+      0 0 80px rgba(19, 136, 8, 0.8);
+  }
+}
+
+.section-header h2 {
+  display: none;
+}
+
+.innovations-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
+  margin-top: 30px;
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.innovation-static-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 28px);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(50px) rotateX(-10deg);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+}
+
+.innovation-static-card.visible {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+}
+
+.innovation-static-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.card-gradient-1 { background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); }
+.card-gradient-2 { background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(245, 87, 108, 0.1)); }
+.card-gradient-3 { background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1)); }
+.card-gradient-4 { background: linear-gradient(135deg, rgba(67, 233, 123, 0.1), rgba(56, 249, 215, 0.1)); }
+.card-gradient-5 { background: linear-gradient(135deg, rgba(250, 112, 154, 0.1), rgba(254, 225, 64, 0.1)); }
+.card-gradient-6 { background: linear-gradient(135deg, rgba(48, 207, 208, 0.1), rgba(51, 8, 103, 0.1)); }
+.card-gradient-7 { background: linear-gradient(135deg, rgba(168, 237, 234, 0.1), rgba(254, 214, 227, 0.1)); }
+.card-gradient-8 { background: linear-gradient(135deg, rgba(255, 154, 158, 0.1), rgba(254, 207, 239, 0.1)); }
+.card-gradient-9 { background: linear-gradient(135deg, rgba(255, 236, 210, 0.1), rgba(252, 182, 159, 0.1)); }
+.card-gradient-10 { background: linear-gradient(135deg, rgba(255, 154, 158, 0.1), rgba(250, 208, 196, 0.1)); }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-number {
+  background: linear-gradient(90deg, #FF9933, #138808);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.card-year {
+  color: #FF9933;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.card-icon-large {
+  font-size: 80px;
+  text-align: center;
+  margin: 20px 0;
+  animation: pulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 153, 51, 0.5));
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.card-title {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: white;
+  margin-bottom: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.card-description {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 153, 51, 0.5), transparent);
+  margin: 20px 0;
+}
+
+.fact-box,
+.impact-box {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.fact-label,
+.impact-label {
+  display: block;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}
+
+.fact-box p,
+.impact-box p {
+  color: white;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 153, 51, 0.1), transparent);
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bottom-message {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  margin-top: 60px;
+  backdrop-filter: blur(10px);
+}
+
+.pride-text {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #FF9933, #FFFFFF, #138808);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 15px;
+  padding: 0 10px;
+}
+
+.legacy-text {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+}
+
+/* Tablet Styles */
+@media (max-width: 968px) {
+  .innovations-section {
+    padding: 60px 15px 40px 15px;
+  }
+  
+  .innovations-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .container {
+    padding: 0 15px;
+  }
+  
+  .innovation-static-card {
+    padding: 25px;
+  }
+  
+  .card-icon-large {
+    font-size: 60px;
+  }
+  
+  .bhagat-singh,
+  .subhash-bose {
+    width: 100px;
+    height: 130px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 480px) {
+  .innovations-section {
+    padding: 40px 10px 30px 10px;
+  }
+  
+  .main-title {
+    letter-spacing: 1px;
+    padding: 15px 5px;
+  }
+  
+  .innovations-grid {
+    gap: 15px;
+  }
+  
+  .innovation-static-card {
+    padding: 20px 15px;
+    border-radius: 15px;
+  }
+  
+  .card-header {
+    margin-bottom: 15px;
+  }
+  
+  .card-number {
+    padding: 4px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .card-year {
+    font-size: 0.85rem;
+  }
+  
+  .card-icon-large {
+    font-size: 50px;
+    margin: 15px 0;
+  }
+  
+  .card-description {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+  }
+  
+  .fact-box,
+  .impact-box {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .fact-label,
+  .impact-label {
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+  }
+  
+  .fact-box p,
+  .impact-box p {
+    font-size: 0.85rem;
+  }
+  
+  .bottom-message {
+    padding: 30px 15px;
+    margin-top: 40px;
+  }
+  
+  .legacy-text {
+    font-size: 1rem;
+  }
+  
+  .bhagat-singh,
+  .subhash-bose {
+    display: none;
+  }
+}
